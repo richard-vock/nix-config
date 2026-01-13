@@ -15,6 +15,7 @@ with config.lib.stylix.colors.withHashtag;
     profiles-base
     profiles-desktop
     users-richardvock
+    mixins-sops
     mixins-obs
     mixins-v4l2loopback
     mixins-docker
