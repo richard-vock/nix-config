@@ -121,5 +121,9 @@ with config.lib.stylix.colors.withHashtag;
   };
   services.xserver.videoDrivers = [ "nvidia" ];
 
+  sops.defaultSopsFile = ../../secrets/users.yaml;
+  sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  sops.age.generateKey = true;
+
   system.stateVersion = "22.11";
 }

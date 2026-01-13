@@ -1,19 +1,29 @@
-{ config, lib, pkgs, ... }:
+{ config, sops, ... }:
 {
-  age.secrets = {
-    restic_data.file = ../../secrets/restic_data.age;
-    restic_data.owner = "richard";
-    restic_data_env.file = ../../secrets/restic_data_env.age;
-    restic_data_env.owner = "richard";
-    restic_data_bucket.file = ../../secrets/restic_data_bucket.age;
-    restic_data_bucket.owner = "richard";
+  sops.secrets."restic/pw" = {
+    sopsFile = ../../secrets/restic.yaml;
+    mode = "0400";
+    owner = "richard";
+    group = "users";
+  };
+  sops.secrets."restic/bucket" = {
+    sopsFile = ../../secrets/restic.yaml;
+    mode = "0400";
+    owner = "richard";
+    group = "users";
+  };
+  sops.secrets."restic/env" = {
+    sopsFile = ../../secrets/restic.yaml;
+    mode = "0400";
+    owner = "richard";
+    group = "users";
   };
   services.restic.backups = {
     data = {
       initialize = true;
-      passwordFile = config.age.secrets.restic_data.path;
-      environmentFile = config.age.secrets.restic_data_env.path;
-      repositoryFile = config.age.secrets.restic_data_bucket.path;
+      passwordFile = config.sops.secrets."restic/pw".path;
+      environmentFile = config.sops.secrets."restic/env".path;
+      repositoryFile = config.sops.secrets."restic/bucket".path;
       paths = [
         "/data"
       ];

@@ -1,28 +1,25 @@
-{ config, inputs, ... }:
-let
-  keys = inputs.self.nixosModules.ssot-keys;
-in
+{ config, ... }:
 {
-  age.secrets.user_richard.file = ../../secrets/user_richard.age;
-  age.secrets."id_ed25519_main" = {
-    file = ../../secrets/id_ed25519_main.age;
+  sops.secrets."richard/id_ed25519_main_pub" = {
+    path = "/home/richard/.ssh/id_ed25519_main.pub";
+    owner = "richard";
+    group = "users";
+    mode = "0600";
+  };
+  sops.secrets."richard/id_ed25519_main" = {
     path = "/home/richard/.ssh/id_ed25519_main";
     owner = "richard";
     group = "users";
     mode = "0600";
   };
-  age.secrets."id_ed25519_main.pub" = {
-    file = ../../secrets/id_ed25519_main.pub.age;
-    path = "/home/richard/.ssh/id_ed25519_main.pub";
-    owner = "richard";
-    group = "users";
-    mode = "0644";
+  sops.secrets."richard/pw" = {
+    neededForUsers = true;
   };
 
   nix.settings.trusted-users = [ "richard" ];
   users.users.richard = {
     isNormalUser = true;
-    hashedPasswordFile = config.age.secrets.user_richard.path;
+    hashedPasswordFile = config.sops.secrets."richard/pw".path;
     extraGroups = [
       "wheel"
       "dialout"

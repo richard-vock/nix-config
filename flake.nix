@@ -6,7 +6,6 @@
     nixpkgs2211.url = "github:nixos/nixpkgs/nixos-22.11";
     nixos-hardware.url = "github:nixos/nixos-hardware";
     home-manager.url = "github:nix-community/home-manager";
-    agenix.url = "github:ryantm/agenix";
     utils = {
       url = "github:gytis-ivaskevicius/flake-utils-plus";
     };
@@ -14,6 +13,8 @@
     base16-schemes.url = "github:tinted-theming/base16-schemes";
     base16-schemes.flake = false;
     nixvim.url = "github:nix-community/nixvim";
+    sops-nix.url = "github:Mic92/sops-nix";
+    # inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -23,8 +24,8 @@
       nixpkgs2211,
       nixos-hardware,
       home-manager,
-      agenix,
       stylix,
+      sops-nix,
       base16-schemes,
       utils,
       ...
@@ -38,7 +39,7 @@
             utils.nixosModules.autoGenFromInputs
             home-manager.nixosModules.home-manager
             stylix.nixosModules.stylix
-            agenix.nixosModules.default
+            sops-nix.nixosModules.sops
             ./hosts/home/configuration.nix
           ];
           specialArgs = { inherit inputs; };
@@ -49,7 +50,6 @@
             utils.nixosModules.autoGenFromInputs
             home-manager.nixosModules.home-manager
             stylix.nixosModules.stylix
-            agenix.nixosModules.default
             ./hosts/tuxedo/configuration.nix
           ];
           specialArgs = { inherit inputs; };
