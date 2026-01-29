@@ -27,6 +27,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-restic
     mixins-java
     mixins-qemu
+    mixins-tailscale
   ];
 
   nixpkgs.config.allowUnfree = true;
