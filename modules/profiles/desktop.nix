@@ -1,4 +1,11 @@
-{ config, pkgs, lib, inputs, ...}: {
+{
+  config,
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
+{
   imports = [
     ../mixins/xserver.nix
     ../mixins/pipewire.nix
@@ -28,5 +35,6 @@
     remmina
     httpie
     codex
+    claude-code
   ];
 }
