@@ -19,13 +19,14 @@ with config.lib.stylix.colors.withHashtag;
     mixins-steam
     mixins-nodejs
   ];
-
-  nixpkgs.config.allowUnfree = true;
-
   home-manager = {
-    useGlobalPkgs = true;
     useUserPackages = true;
     users = import "${inputs.self}/users";
+    sharedModules = [
+      {
+        _module.args.pkgsPath = inputs.nixpkgs;
+      }
+    ];
     extraSpecialArgs = {
       inherit inputs;
       headless = false;

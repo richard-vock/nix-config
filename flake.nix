@@ -5,7 +5,10 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs2211.url = "github:nixos/nixpkgs/nixos-22.11";
     nixos-hardware.url = "github:nixos/nixos-hardware";
-    home-manager.url = "github:nix-community/home-manager";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     utils = {
       url = "github:gytis-ivaskevicius/flake-utils-plus";
     };
@@ -30,10 +33,34 @@
       utils,
       ...
     }@inputs:
+    let
+      mkPkgs =
+        system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
+
+      mkSystem =
+        {
+          system,
+          modules,
+        }:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [
+            {
+              nixpkgs.pkgs = mkPkgs system;
+            }
+          ]
+          ++ modules;
+          specialArgs = { inherit inputs; };
+        };
+    in
     {
       nixosModules = import ./modules { lib = nixpkgs.lib; };
       nixosConfigurations = {
-        home = nixpkgs.lib.nixosSystem {
+        home = mkSystem {
           system = "x86_64-linux";
           modules = [
             utils.nixosModules.autoGenFromInputs
@@ -42,9 +69,8 @@
             sops-nix.nixosModules.sops
             ./hosts/home/configuration.nix
           ];
-          specialArgs = { inherit inputs; };
         };
-        tuxedo = nixpkgs.lib.nixosSystem {
+        tuxedo = mkSystem {
           system = "x86_64-linux";
           modules = [
             utils.nixosModules.autoGenFromInputs
@@ -52,7 +78,6 @@
             stylix.nixosModules.stylix
             ./hosts/tuxedo/configuration.nix
           ];
-          specialArgs = { inherit inputs; };
         };
       };
     };
