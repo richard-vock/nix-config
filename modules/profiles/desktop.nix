@@ -24,7 +24,7 @@
     octave
     vlc
     ranger
-    xfce.thunar
+    thunar
     libreoffice-qt
     firefox
     vivaldi

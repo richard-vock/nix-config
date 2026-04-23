@@ -4,6 +4,7 @@
   programs.yazi = {
     enable = true;
     enableBashIntegration = true;
+    shellWrapperName = "yy";
     settings = {
         manager = {
             ratio = [1 4 3];

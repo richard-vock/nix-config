@@ -84,7 +84,7 @@ in
       fzf
       ripgrep
       fd
-      nixfmt-rfc-style
+      nixfmt
       shellcheck
       eslint_d
     ];
