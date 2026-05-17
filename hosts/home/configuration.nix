@@ -117,11 +117,51 @@ with config.lib.stylix.colors.withHashtag;
 
   hardware = {
     graphics.enable = true;
+    graphics.enable32Bit = true;
+    nvidia-container-toolkit.enable = true;
     nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta;
     nvidia.modesetting.enable = true;
     nvidia.open = false;
   };
   services.xserver.videoDrivers = [ "nvidia" ];
+
+  virtualisation.docker = {
+    rootless.enable = lib.mkForce true;
+    rootless.setSocketVariable = lib.mkForce true;
+    rootless.daemon.settings = {
+      default-runtime = "nvidia";
+      features.cdi = true;
+      runtimes.nvidia = {
+        path =
+          lib.getExe'
+            (lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package)
+            "nvidia-container-runtime";
+        args = [ ];
+      };
+    };
+    rootless.extraPackages = [
+      (lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package)
+    ];
+  };
+
+  environment.etc."nvidia-container-runtime/config.toml".text = ''
+    disable-require = true
+    supported-driver-capabilities = "compat32,compute,display,graphics,ngx,utility,video"
+    [nvidia-container-cli]
+    environment = []
+    ldconfig = "@${lib.getExe' pkgs.glibc "ldconfig"}"
+    load-kmods = true
+    no-cgroups = true
+    path = "${lib.getExe' pkgs.libnvidia-container "nvidia-container-cli"}"
+    [nvidia-container-runtime]
+    mode = "cdi"
+    runtimes = ["docker-runc", "runc", "crun"]
+    [nvidia-container-runtime-hook]
+    path = "${lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package}/bin/nvidia-container-runtime-hook"
+    skip-mode-detection = false
+    [nvidia-ctk]
+    path = "${lib.getExe' config.hardware.nvidia-container-toolkit.package "nvidia-ctk"}"
+  '';
 
   sops.defaultSopsFile = ../../secrets/users.yaml;
   sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
