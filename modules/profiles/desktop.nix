@@ -19,6 +19,8 @@
     feh
     maim
     xclip
+    xsel
+    wl-clipboard
     networkmanagerapplet
     pavucontrol
     octave

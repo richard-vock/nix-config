@@ -64,6 +64,7 @@ in
       number = true;
       # colorcolumn = "100";
       relativenumber = false;
+      clipboard = "unnamedplus";
       shiftwidth = 4;
       tabstop = 4;
       wrap = false;
@@ -84,6 +85,9 @@ in
       fzf
       ripgrep
       fd
+      wl-clipboard
+      xclip
+      xsel
       nixfmt
       shellcheck
       eslint_d
