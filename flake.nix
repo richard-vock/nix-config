@@ -34,13 +34,6 @@
       ...
     }@inputs:
     let
-      mkPkgs =
-        system:
-        import nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-        };
-
       mkSystem =
         {
           system,
@@ -50,7 +43,7 @@
           inherit system;
           modules = [
             {
-              nixpkgs.pkgs = mkPkgs system;
+              nixpkgs.config.allowUnfree = true;
             }
           ]
           ++ modules;

@@ -35,6 +35,7 @@ with config.lib.stylix.colors.withHashtag;
     sharedModules = [
       {
         _module.args.pkgsPath = inputs.nixpkgs;
+        nixpkgs.config.allowUnfree = true;
       }
     ];
     extraSpecialArgs = {

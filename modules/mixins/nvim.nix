@@ -55,6 +55,7 @@ in
 
   config.programs.nixvim = {
     enable = true;
+    nixpkgs.pkgs = pkgs;
 
     globals = {
       mapleader = " ";
