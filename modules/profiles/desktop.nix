@@ -38,5 +38,8 @@
     httpie
     codex
     claude-code
+    pi-coding-agent
+    ffmpeg
+    whisper-cpp
   ];
 }
