@@ -14,6 +14,7 @@ with config.lib.stylix.colors.withHashtag;
     profiles-base
     profiles-desktop
     users-richardvock
+    mixins-sops
     mixins-direnv
     mixins-docker
     mixins-steam
@@ -99,6 +100,10 @@ with config.lib.stylix.colors.withHashtag;
     nvidia.open = false;
   };
   services.xserver.videoDrivers = [ "nvidia" ];
+
+  sops.defaultSopsFile = ../../secrets/users.yaml;
+  sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  sops.age.generateKey = true;
 
   system.stateVersion = "23.11";
 }
