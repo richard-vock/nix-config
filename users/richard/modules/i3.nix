@@ -8,7 +8,7 @@
 
 let
   terminal = "${pkgs.alacritty}/bin/alacritty";
-  bemenu = "${pkgs.bemenu}/bin/bemenu-run -H 16 -p execute: --fn 'Hack Nerd 10' --tf '#FFFFFF' --scf '#FFFFFF' --ff '#FFFFFF' --tb ''#FFFFFF --nf '#FFFFFF' --hf '#FFFFFF' --nb '#000000' --tb '#000000' --fb '#000000'";
+  bemenu = "${pkgs.bemenu}/bin/bemenu-run -H 16 -p execute: --fn 'Hack Nerd ${builtins.toString cfg.fontSize}' --tf '#FFFFFF' --scf '#FFFFFF' --ff '#FFFFFF' --tb ''#FFFFFF --nf '#FFFFFF' --hf '#FFFFFF' --nb '#000000' --tb '#000000' --fb '#000000'";
   launcher = bemenu;
   i3lockcmd = "${pkgs.swaylock}/bin/i3lock -c '#232323'";
   maim = "${pkgs.maim}/bin/maim";
@@ -17,7 +17,7 @@ let
   perHost = {
     tuxedo = {
       trayOutput = "DP-2";
-      barFontSize = 11.0;
+      fontSize = 14.0;
       barHeight = "height 40";
       workspaceOutputs = [
         {
@@ -27,7 +27,7 @@ let
       ];
     };
     home = {
-      barFontSize = 11.0;
+      fontSize = 11.0;
       trayOutput = "DP-2";
       barHeight = "height 25";
       workspaceOutputs = [
@@ -61,12 +61,16 @@ in
     enable = true;
     config = rec {
       inherit terminal;
+      fonts = {
+        names = [ "Hack Nerd" ];
+        size = cfg.fontSize;
+      };
       bars = [
         {
           trayOutput = cfg.trayOutput;
           fonts = {
             names = [ "Hack Nerd" ];
-            size = cfg.barFontSize;
+            size = cfg.fontSize;
           };
           statusCommand = "i3status-rs $HOME/.config/i3status-rust/config-default.toml";
           extraConfig = cfg.barHeight;
