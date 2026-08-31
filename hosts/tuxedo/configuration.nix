@@ -19,6 +19,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-docker
     mixins-steam
     mixins-nodejs
+    mixins-tailscale
   ];
   home-manager = {
     useUserPackages = true;
