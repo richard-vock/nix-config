@@ -48,9 +48,9 @@
           source "$(fzf-share)/completion.bash"
         fi
       '';
-      # shellAliases = {
-      #   n = "nix-shell -p";
-      # };
+      shellAliases = {
+        randstr = "tr -dc A-Za-z0-9 </dev/urandom | head -c 32; echo";
+      };
     };
   };
 
