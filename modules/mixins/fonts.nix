@@ -21,7 +21,7 @@
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
     source-code-pro
-    ttf_bitstream_vera
+    ttf-bitstream-vera
     font-awesome
   ];
 }
