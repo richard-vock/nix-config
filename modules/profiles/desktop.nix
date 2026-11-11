@@ -23,9 +23,7 @@
     wl-clipboard
     networkmanagerapplet
     pavucontrol
-    octave
     vlc
-    ranger
     thunar
     libreoffice-qt
     firefox
@@ -33,11 +31,6 @@
     signal-desktop
     spotify
     blender
-    slack
-    remmina
-    httpie
-    codex
-    claude-code
     pi-coding-agent
     ffmpeg
     whisper-cpp
