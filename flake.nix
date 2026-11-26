@@ -72,6 +72,16 @@
             ./hosts/tuxedo/configuration.nix
           ];
         };
+        office = mkSystem {
+          system = "x86_64-linux";
+          modules = [
+            utils.nixosModules.autoGenFromInputs
+            home-manager.nixosModules.home-manager
+            stylix.nixosModules.stylix
+            sops-nix.nixosModules.sops
+            ./hosts/office/configuration.nix
+          ];
+        };
       };
     };
 }
