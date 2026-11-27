@@ -16,6 +16,7 @@ with config.lib.stylix.colors.withHashtag;
     users-richardvock
     mixins-sops
     mixins-obs
+    mixins-thunderbird
     mixins-docker
     mixins-brother
     mixins-direnv
