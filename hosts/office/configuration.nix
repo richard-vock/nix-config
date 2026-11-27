@@ -98,7 +98,7 @@ with config.lib.stylix.colors.withHashtag;
     nvidia-container-toolkit.enable = true;
     nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta;
     nvidia.modesetting.enable = true;
-    nvidia.open = false;
+    nvidia.open = true;
   };
   services.xserver.videoDrivers = [ "nvidia" ];
 

@@ -80,9 +80,9 @@
 
   swapDevices = [ ];
 
-  # services.xserver.screenSection = ''
-  #   Option "metamodes" "HDMI-0: nvidia-auto-select +0+0, DP-0: nvidia-auto-select +2560+0, DP-2: nvidia-auto-select +5120+0"
-  # '';
+  services.xserver.screenSection = lib.mkForce ''
+    Option "metamodes" "DP-2: nvidia-auto-select +0+0, HDMI-0: nvidia-auto-select +2560+0, DP-0: nvidia-auto-select +5120+0"
+  '';
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
