@@ -17,6 +17,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-sops
     mixins-obs
     mixins-thunderbird
+    mixins-keepassxc
     mixins-docker
     mixins-brother
     mixins-direnv
