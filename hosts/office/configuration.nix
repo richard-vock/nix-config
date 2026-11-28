@@ -23,6 +23,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-direnv
     mixins-qemu
     mixins-tailscale
+    mixins-nix-ld
   ];
   home-manager = {
     useUserPackages = true;
