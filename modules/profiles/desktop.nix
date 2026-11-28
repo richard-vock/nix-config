@@ -32,6 +32,7 @@
     spotify
     blender
     pi-coding-agent
+    openspec
     ffmpeg
     whisper-cpp
   ];
