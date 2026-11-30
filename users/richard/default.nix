@@ -45,6 +45,12 @@
 
         		export PATH="/home/richard/.local/bin:$PATH"
 
+                # Make the NixOS NVIDIA driver visible only to Strata.
+                strata() {
+                  LD_LIBRARY_PATH="/run/opengl-driver/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+                    "$HOME/.local/bin/strata" "$@"
+                }
+
                 if command -v fzf-share >/dev/null; then
                   source "$(fzf-share)/key-bindings.bash"
                   source "$(fzf-share)/completion.bash"
