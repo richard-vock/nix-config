@@ -39,14 +39,16 @@
     bash = {
       enable = true;
       bashrcExtra = ''
-        set -o vi
-        export EDITOR=nvim
-        export GIT_DISCOVERY_ACROSS_FILESYSTEM=1
+                set -o vi
+                export EDITOR=nvim
+                export GIT_DISCOVERY_ACROSS_FILESYSTEM=1
 
-        if command -v fzf-share >/dev/null; then
-          source "$(fzf-share)/key-bindings.bash"
-          source "$(fzf-share)/completion.bash"
-        fi
+        		export PATH="/home/richard/.local/bin:$PATH"
+
+                if command -v fzf-share >/dev/null; then
+                  source "$(fzf-share)/key-bindings.bash"
+                  source "$(fzf-share)/completion.bash"
+                fi
       '';
       shellAliases = {
         randstr = "tr -dc A-Za-z0-9 </dev/urandom | head -c 32; echo";
