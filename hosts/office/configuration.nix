@@ -44,7 +44,10 @@ with config.lib.stylix.colors.withHashtag;
   stylix.image = ../../assets/black_bg.png;
   stylix.base16Scheme = "${inputs.base16-schemes}/ayu-dark.yaml";
 
-  users.users.richard.extraGroups = [ "video" ];
+  users.users.richard.extraGroups = [
+    "video"
+    "networkmanager"
+  ];
 
   nix = {
     # From flake-utils-plus
@@ -61,6 +64,7 @@ with config.lib.stylix.colors.withHashtag;
     };
     hostName = "office";
     networkmanager.enable = true;
+    networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
     useDHCP = false;
     interfaces = {
       "enp6s0".useDHCP = true;
