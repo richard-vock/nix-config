@@ -22,6 +22,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-brother
     mixins-direnv
     mixins-qemu
+    mixins-nodejs
     mixins-tailscale
     mixins-nix-ld
   ];
