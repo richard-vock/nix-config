@@ -3,6 +3,12 @@
 {
   programs.git = {
     enable = true;
+
+    # git-lfs binary + filter.lfs.{clean,smudge,process,required} in
+    # ~/.config/git/config, using absolute store paths so the filter works
+    # for shell, IDE git integrations, and hooks alike.
+    lfs.enable = true;
+
     signing.format = "openpgp";
     settings = {
       user = {
