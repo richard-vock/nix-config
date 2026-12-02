@@ -104,7 +104,7 @@ with config.lib.stylix.colors.withHashtag;
     graphics.enable = true;
     graphics.enable32Bit = true;
     nvidia-container-toolkit.enable = true;
-    nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta;
+    nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;
     nvidia.modesetting.enable = true;
     nvidia.open = true;
   };
