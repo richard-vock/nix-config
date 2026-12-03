@@ -1,9 +1,16 @@
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 with config.lib.stylix.colors.withHashtag;
 
 {
   stylix = {
+    enable = true;
     base16Scheme = "${inputs.base16-schemes}/ayu-dark.yaml";
     fonts = {
       sansSerif = config.stylix.fonts.monospace;
@@ -15,7 +22,7 @@ with config.lib.stylix.colors.withHashtag;
       };
 
       emoji = {
-        package = pkgs.noto-fonts-emoji;
+        package = pkgs.noto-fonts-color-emoji;
         name = "Noto Color Emoji";
       };
 
@@ -26,6 +33,13 @@ with config.lib.stylix.colors.withHashtag;
         popups = 11;
       };
     };
+
+    targets.gtk.enable = true;
+  };
+
+  gtk.iconTheme = {
+    package = pkgs.papirus-icon-theme;
+    name = "Papirus-Dark";
   };
 
   # i3 tweaks
