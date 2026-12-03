@@ -73,8 +73,11 @@ with config.lib.stylix.colors.withHashtag;
     extraHosts = "";
   };
 
+  environment.systemPackages = [ pkgs.piper ];
+
   services = {
     logind.settings.Login.KillUserProcesses = true;
+    ratbagd.enable = true;
   };
 
   boot = {
