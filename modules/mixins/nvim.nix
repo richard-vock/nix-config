@@ -37,6 +37,7 @@ let
     ./nixvim/ts-comments.nix
     ./nixvim/treesj.nix
     ./nixvim/web-devicons.nix
+    ./nixvim/overseer.nix
   ];
 
   wrapNixvimModule =

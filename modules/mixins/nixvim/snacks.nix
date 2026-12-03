@@ -3,6 +3,10 @@
   plugins.snacks = {
     enable = true;
     autoLoad = true;
+    settings.picker = {
+      enabled = true;
+      ui_select = true;
+    };
   };
   keymaps = [
     {
