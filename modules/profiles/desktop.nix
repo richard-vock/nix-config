@@ -10,6 +10,7 @@
     ../mixins/xserver.nix
     ../mixins/pipewire.nix
     ../mixins/bluetooth.nix
+    ../mixins/thunar.nix
   ];
   environment.systemPackages = with pkgs; [
     alsa-utils
@@ -24,7 +25,6 @@
     networkmanagerapplet
     pavucontrol
     vlc
-    thunar
     libreoffice-qt
     firefox
     vivaldi
