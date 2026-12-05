@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-tailscale.url = "github:nixos/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+    artcraft-nix = {
+      url = "github:axioncs/artcraft-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs2211.url = "github:nixos/nixpkgs/nixos-22.11";
     nixos-hardware.url = "github:nixos/nixos-hardware";
     home-manager = {
