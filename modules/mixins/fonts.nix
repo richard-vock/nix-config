@@ -23,5 +23,6 @@
     source-code-pro
     ttf-bitstream-vera
     font-awesome
+    (google-fonts.override { fonts = [ "Inter Tight" ]; })
   ];
 }
