@@ -107,6 +107,8 @@
             "black"
             "isort"
           ];
+          c = [ "clang_format" ];
+          cpp = [ "clang_format" ];
           lua = [ "stylua" ];
           nix = [ "nixfmt" ];
           markdown = {
@@ -136,6 +138,9 @@
           };
           isort = {
             command = "${lib.getExe pkgs.isort}";
+          };
+          clang_format = {
+            command = "${lib.getExe' pkgs.clang-tools "clang-format"}";
           };
           nixfmt = {
             command = "${lib.getExe pkgs.nixfmt}";
