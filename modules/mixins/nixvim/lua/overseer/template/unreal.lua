@@ -265,6 +265,8 @@ return {
           "Linux",
           "Development",
           "-project=" .. uproject,
+          -- clangd searches ancestor directories of the project sources.
+          "-OutputDir=" .. project_dir,
         },
       })
 

@@ -11,6 +11,10 @@
     };
     lsp-format = {
       enable = true;
+      settings = {
+        c.exclude = [ "clangd" ];
+        cpp.exclude = [ "clangd" ];
+      };
     };
     helm = {
       enable = true;
@@ -20,6 +24,9 @@
       inlayHints = true;
       servers = {
         omnisharp = {
+          enable = true;
+        };
+        clangd = {
           enable = true;
         };
         superhtml = {
