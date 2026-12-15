@@ -25,6 +25,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-nodejs
     mixins-tailscale
     mixins-nix-ld
+    mixins-open-webui
   ];
   home-manager = {
     useUserPackages = true;
