@@ -91,6 +91,10 @@ with config.lib.stylix.colors.withHashtag;
 
   services = {
     logind.settings.Login.KillUserProcesses = true;
+    # Temporary: isolate the tunnel timeout seen after upgrading to 1.106.5.
+    tailscale.package =
+      lib.mkForce
+        inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
   };
 
   boot = {
@@ -133,10 +137,7 @@ with config.lib.stylix.colors.withHashtag;
       default-runtime = "nvidia";
       features.cdi = true;
       runtimes.nvidia = {
-        path =
-          lib.getExe'
-            (lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package)
-            "nvidia-container-runtime";
+        path = lib.getExe' (lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package) "nvidia-container-runtime";
         args = [ ];
       };
     };
