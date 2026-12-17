@@ -53,6 +53,39 @@ in
         reasoning_effort = "medium";
       };
 
+      # Let the assistant look things up on the web. DDGS is the bundled
+      # DuckDuckGo-backed engine and needs no API key; it queries several
+      # engines (mojeek, startpage, brave, duckduckgo) and needs only one to
+      # answer. If it gets rate limited, switch engines here, or run SearXNG.
+      ENABLE_WEB_SEARCH = "True";
+      WEB_SEARCH_ENGINE = "duckduckgo";
+
+      # Feed the model the result titles and snippets instead of fetching each
+      # result page. Fetching is unreliable and, worse, fatal: Open WebUI
+      # raises "The URL you provided is invalid" and abandons the whole search
+      # if any single page answers non-2xx (extract_basic_info in
+      # retrieval/web/utils.py). Snippets are enough to answer from and much
+      # faster. This also skips embedding/re-ranking of the results.
+      BYPASS_WEB_SEARCH_WEB_LOADER = "True";
+
+      # Turn browsing on from the first message instead of requiring the globe
+      # per chat. Open WebUI only offers the model the search_web/fetch_url
+      # tools when the request says features.web_search is on, and the client
+      # decides that from info.meta.defaultFeatureIds (setDefaults in
+      # src/lib/components/chat/Chat.svelte). This env feeds
+      # models.default_metadata, which is merged into every model's meta.
+      DEFAULT_MODEL_METADATA = builtins.toJSON {
+        defaultFeatureIds = [ "web_search" ];
+      };
+
+      # Open WebUI keeps its settings in a SQLite table and only seeds that
+      # table from the environment for keys it has not stored yet, so an
+      # `environment` value below is silently ignored once the row exists
+      # (Admin -> Settings wins and the env change does nothing). Clearing on
+      # start makes this module authoritative again. The trade-off: settings
+      # changed in the Admin UI are reverted on the next restart.
+      RESET_CONFIG_ON_START = "True";
+
       # Replaces the module default, so keep telemetry disabled here.
       SCARF_NO_ANALYTICS = "True";
       DO_NOT_TRACK = "True";
