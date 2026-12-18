@@ -10,11 +10,7 @@
       enable = true;
     };
     lsp-format = {
-      enable = true;
-      settings = {
-        c.exclude = [ "clangd" ];
-        cpp.exclude = [ "clangd" ];
-      };
+      enable = false;
     };
     helm = {
       enable = true;
