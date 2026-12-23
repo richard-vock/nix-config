@@ -8,7 +8,6 @@
     blink-cmp-dictionary.enable = true;
     blink-cmp-git.enable = true;
     blink-cmp-spell.enable = true;
-    blink-copilot.enable = true;
     blink-emoji.enable = true;
     blink-ripgrep.enable = true;
     blink-cmp = {
@@ -79,7 +78,6 @@
             "path"
             "snippets"
             # Community
-            "copilot"
             "dictionary"
             "emoji"
             "git"
@@ -101,12 +99,6 @@
               name = "Emoji";
               module = "blink-emoji";
               score_offset = 1;
-            };
-            copilot = {
-              name = "copilot";
-              module = "blink-copilot";
-              async = true;
-              score_offset = 100;
             };
             lsp.score_offset = 4;
             spell = {
