@@ -29,6 +29,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-java
     mixins-qemu
     mixins-tailscale
+    mixins-openwhispr
   ];
   home-manager = {
     useUserPackages = true;
