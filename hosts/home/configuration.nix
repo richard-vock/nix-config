@@ -30,6 +30,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-qemu
     mixins-tailscale
     mixins-openwhispr
+    mixins-herdr
   ];
   home-manager = {
     useUserPackages = true;
