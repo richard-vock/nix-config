@@ -27,6 +27,7 @@ with config.lib.stylix.colors.withHashtag;
     mixins-nix-ld
     mixins-open-webui
     mixins-openwhispr
+    mixins-herdr
   ];
   home-manager = {
     useUserPackages = true;
@@ -81,7 +82,9 @@ with config.lib.stylix.colors.withHashtag;
     logind.settings.Login.KillUserProcesses = true;
     ratbagd.enable = true;
     # Temporary: isolate the tunnel timeout seen after upgrading to 1.106.5.
-    tailscale.package = lib.mkForce inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
+    tailscale.package =
+      lib.mkForce
+        inputs.nixpkgs-tailscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailscale;
   };
 
   boot = {
