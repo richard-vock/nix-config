@@ -21,7 +21,9 @@
     maim
     xclip
     xsel
+    xcolor
     wl-clipboard
+    pastel
     networkmanagerapplet
     pavucontrol
     vlc
