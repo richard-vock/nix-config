@@ -165,24 +165,22 @@
   extraConfigLua = ''
     local _border = "rounded"
 
-    vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-      vim.lsp.handlers.hover, {
-        border = _border
-      }
-    )
+    -- Neovim 0.13 removed vim.lsp.with; wrap the default handlers to inject a border.
+    local function border_handler(name)
+      local default = vim.lsp.handlers[name]
+      return function(err, result, ctx, config)
+        default(err, result, ctx, vim.tbl_extend("keep", config or {}, { border = _border }))
+      end
+    end
 
-    vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
-      vim.lsp.handlers.signature_help, {
-        border = _border
-      }
-    )
+    vim.lsp.handlers["textDocument/hover"] = border_handler("textDocument/hover")
+    vim.lsp.handlers["textDocument/signatureHelp"] = border_handler("textDocument/signatureHelp")
 
     vim.diagnostic.config{
       float = { border = _border }
     }
 
-    require('lspconfig.ui.windows').default_options = {
-      border = _border
-    }
+    -- lspconfig.ui.windows is gone in new nvim-lspconfig; hover/signature borders
+    -- now come from the handler config above.
   '';
 }
